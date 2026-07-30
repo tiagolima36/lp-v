@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serviço 80/20 — Operação Padronizada</title>
+<style>
+  :root{
+    --cream:#FAF3E8;
+    --cream-card:#F4E9D8;
+    --ink:#26221E;
+    --ink-soft:#5A544C;
+    --orange:#E8502A;
+    --orange-soft:#F7E4DC;
+    --green:#4A7C59;
+    --green-soft:#E1EDE3;
+    --line:#E6DAC6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:940px;margin:0 auto;padding:0 28px}
+  .eyebrow{
+    color:var(--orange);
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    margin-bottom:20px;
+  }
+  h1,h2,h3{line-height:1.12;letter-spacing:-.02em}
+  .o{color:var(--orange)}
+  .g{color:var(--green)}
+
+  /* HERO */
+  header{padding:78px 0 64px;text-align:center}
+  header h1{
+    font-size:clamp(38px,6.4vw,68px);
+    font-weight:800;
+    margin-bottom:24px;
+  }
+  header .sub{
+    font-size:clamp(17px,2.4vw,22px);
+    color:var(--ink-soft);
+    max-width:680px;
+    margin-bottom:40px;
+  }
+  .cta{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--orange);
+    color:#fff;
+    font-size:18px;
+    font-weight:700;
+    padding:18px 34px;
+    border-radius:14px;
+    text-decoration:none;
+    box-shadow:0 8px 24px rgba(232,80,42,.28);
+    transition:transform .15s ease,box-shadow .15s ease;
+  }
+  .cta:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(232,80,42,.36)}
+  .cta.wa{background:#25863F;box-shadow:0 8px 24px rgba(37,134,63,.28)}
+  .cta.wa:hover{box-shadow:0 12px 30px rgba(37,134,63,.36)}
+  .cta-note{display:block;margin-top:14px;font-size:14px;color:var(--ink-soft)}
+
+  /* SECTION SHELL */
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  section h2{
+    font-size:clamp(28px,4.4vw,44px);
+    font-weight:800;
+    margin-bottom:16px;
+  }
+  section .lead{
+    font-size:clamp(16px,2.2vw,19px);
+    color:var(--ink-soft);
+    max-width:660px;
+    margin-bottom:36px;
+  }
+
+  /* MECANISMO 80/20 */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .pct-card{
+    background:var(--cream-card);
+    border-radius:18px;
+    padding:34px 30px;
+  }
+  .pct-card .num{
+    font-size:64px;
+    font-weight:800;
+    line-height:1;
+    margin-bottom:6px;
+  }
+  .pct-card .num span{font-size:32px;vertical-align:super}
+  .pct-card .tag{
+    font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .pct-card p{color:var(--ink-soft);font-size:15px}
+  .pct-card.b80 .num{color:var(--orange)}
+  .pct-card.b20 .num{color:var(--green)}
+
+  /* ENTREGÁVEIS */
+  .deliv{display:flex;flex-direction:column;gap:20px}
+  .item{
+    display:grid;
+    grid-template-columns:64px 1fr;
+    gap:22px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:30px 30px;
+  }
+  .item .idx{
+    font-size:40px;
+    font-weight:800;
+    color:var(--orange);
+    line-height:1;
+  }
+  .item h3{
+    font-size:clamp(20px,3vw,26px);
+    font-weight:800;
+    margin-bottom:10px;
+  }
+  .item .desc{color:var(--ink-soft);font-size:15px;margin-bottom:18px}
+  .item .result-label{
+    font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+    color:var(--ink);margin-bottom:12px;
+  }
+  .checks{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .checks li{
+    font-size:15px;color:var(--ink);
+    padding-left:30px;position:relative;
+  }
+  .checks li::before{
+    content:"✓";
+    position:absolute;left:0;top:0;
+    width:20px;height:20px;
+    background:var(--green-soft);color:var(--green);
+    border-radius:6px;
+    font-size:12px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  /* BÔNUS */
+  .bonus-sec{background:var(--orange-soft);border-top:1px solid var(--line)}
+  .bonus-badge{
+    display:inline-block;
+    background:var(--orange);color:#fff;
+    font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;
+    padding:7px 14px;border-radius:20px;margin-bottom:18px;
+  }
+  .bonus-card{
+    background:#fff;border:1px solid var(--line);border-radius:18px;
+    padding:34px 32px;
+  }
+  .bonus-card h3{font-size:clamp(22px,3.4vw,30px);font-weight:800;margin-bottom:14px}
+  .bonus-card .desc{color:var(--ink-soft);font-size:16px;margin-bottom:22px}
+
+  /* PREÇO */
+  .price-sec{text-align:center}
+  .price-box{
+    background:var(--cream-card);
+    border-radius:22px;
+    padding:52px 34px;
+    max-width:620px;margin:0 auto;
+  }
+  .price-strike{
+    font-size:20px;color:var(--ink-soft);
+    text-decoration:line-through;margin-bottom:8px;
+  }
+  .price-main{
+    font-size:clamp(52px,9vw,84px);
+    font-weight:800;color:var(--orange);
+    line-height:1;margin-bottom:8px;
+  }
+  .price-sub{font-size:22px;color:var(--ink);font-weight:600;margin-bottom:8px}
+  .price-inc{font-size:15px;color:var(--ink-soft);margin-bottom:30px}
+  .price-box .cta{font-size:19px;padding:20px 40px}
+
+  /* RESUMO SISTEMA */
+  .sys-list{
+    background:#fff;border:1px solid var(--line);border-radius:18px;
+    padding:14px 8px;
+  }
+  .sys-list li{
+    list-style:none;
+    display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;
+    padding:16px 22px;
+    font-size:16px;
+  }
+  .sys-list li + li{border-top:1px solid var(--line)}
+  .sys-list li::before{content:none}
+  .sys-list .n{
+    color:var(--orange);font-weight:800;font-size:17px;
+  }
+
+  /* FOOTER CTA */
+  .final{text-align:center;padding:72px 0 90px}
+  .final h2{margin-bottom:22px}
+
+  footer{padding:34px 0;border-top:1px solid var(--line);text-align:center;color:var(--ink-soft);font-size:13px}
+
+  @media(max-width:680px){
+    .split{grid-template-columns:1fr}
+    .item{grid-template-columns:1fr;gap:12px}
+    .item .idx{font-size:34px}
+    header{padding:56px 0 44px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Serviço 80/20 · Operação Padronizada</div>
+    <h1>Operação Padronizada</h1>
+  </div>
+</header>
+
+<!-- ===== MECANISMO ===== -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">O Mecanismo</div>
+    <h2>80% criado uma vez. <span class="g">20%</span> personalizado por cliente.</h2>
+    <p class="lead">Por fora, parece sob medida. Por dentro, funciona como uma esteira de entrega — e melhora a cada cliente novo.</p>
+    <div class="split">
+      <div class="pct-card b80">
+        <div class="num">80<span>%</span></div>
+        <div class="tag">Padronizado</div>
+        <p>Sistemas, IA e ferramentas. O que você monta uma vez e reaproveita em todo cliente novo.</p>
+      </div>
+      <div class="pct-card b20">
+        <div class="num">20<span>%</span></div>
+        <div class="tag">Personalizado</div>
+        <p>O ajuste fino que faz o serviço parecer sob medida — sem começar do zero toda vez.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ENTREGÁVEIS ===== -->
+<section id="entregaveis">
+  <div class="wrap">
+    <div class="eyebrow">O que você recebe</div>
+    <h2>Os <span class="o">5 entregáveis</span> da Operação Padronizada</h2>
+    <p class="lead">Cada peça resolve uma etapa onde a maioria trava sozinha: o que vender, quanto cobrar, como conseguir clientes, como entregar e como gerar recorrência.</p>
+
+    <div class="deliv">
+
+      <div class="item">
+        <div class="idx">1</div>
+        <div>
+          <h3>Mapa de Mercado e Cliente Comprador</h3>
+          <p class="desc">Você vai pesquisar o mercado, identificar problemas que as empresas <strong>já estão pagando</strong> e encontrar o perfil de cliente com maior chance de comprar sua solução.</p>
+          <div class="result-label">Ao final, você terá clareza sobre:</div>
+          <ul class="checks">
+            <li>Quem é o cliente que compra com mais facilidade (alta dor)</li>
+            <li>Qual problema resolver</li>
+            <li>O que ele já compra atualmente</li>
+            <li>Qual argumento gera a necessidade de comprar</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="idx">2</div>
+        <div>
+          <h3>Laboratório Serviço 80/20</h3>
+          <p class="desc">Acesso a <strong>12 ideias de serviços padronizáveis</strong>, adaptáveis às suas habilidades, experiência e mercado.</p>
+          <div class="result-label">Nós vamos te ajudar a definir:</div>
+          <ul class="checks">
+            <li>Qual serviço vender — aquele que é óbvio o cliente dizer "SIM"</li>
+            <li>O que será padronizado, diminuindo o tempo de personalização</li>
+            <li>Como transformar a entrega em recorrência</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="idx">3</div>
+        <div>
+          <h3>Rotina Comercial de Venda Diária</h3>
+          <p class="desc">Nada de lista infinita de estratégias pra tentar ao mesmo tempo. Você constrói uma rotina simples, com ações claras: mensagens, postagens, prospecção e follow-up.</p>
+          <div class="result-label">Você saberá exatamente:</div>
+          <ul class="checks">
+            <li>Como gerar 3 a 5 clientes por semana</li>
+            <li>O que fazer em cada dia para ter clareza</li>
+            <li>A forma mais eficiente de ter previsibilidade nos seus serviços</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="idx">4</div>
+        <div>
+          <h3>Agentes de IA da Agência Padronizada</h3>
+          <p class="desc">Agentes de inteligência artificial prontos para acelerar as etapas mais demoradas da construção da sua agência.</p>
+          <div class="result-label">Eles te ajudam a:</div>
+          <ul class="checks">
+            <li>Pesquisar mercados e analisar concorrentes</li>
+            <li>Identificar dores e construir seu ICP</li>
+            <li>Criar sua oferta e organizar entregáveis</li>
+            <li>Planejar sua rotina comercial</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="idx">5</div>
+        <div>
+          <h3>S.O.S. de Vendas</h3>
+          <p class="desc">Passou mais de 7 dias executando o plano sem gerar nenhuma venda? Você aciona o S.O.S. — eu analiso onde o processo está travando e te entrego um plano de ação corretivo.</p>
+          <div class="result-label">Eu reviso tudo que você está fazendo:</div>
+          <ul class="checks">
+            <li>Escolha do mercado e clareza da oferta</li>
+            <li>Preço e abordagem</li>
+            <li>Volume de contatos e objeções recebidas</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== BÔNUS ===== -->
+<section class="bonus-sec">
+  <div class="wrap">
+    <span class="bonus-badge">★ Bônus exclusivo</span>
+    <h2 style="margin-bottom:28px">Verificação Pessoal da Oferta</h2>
+    <div class="bonus-card">
+      <h3>Antes de lançar, eu reviso a sua oferta <span class="o">com você</span>.</h3>
+      <p class="desc">Antes de colocar sua oferta no mercado, eu verifico o nome, os entregáveis e tudo que você montou — e te digo, na prática, se essa oferta está boa pra vender ou o que ajustar antes.</p>
+      <div class="result-label">O que eu reviso na verificação:</div>
+      <ul class="checks">
+        <li>Escolha do mercado</li>
+        <li>Clareza e nome da oferta</li>
+        <li>Entregáveis e preço</li>
+        <li>Abordagem de vendas</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== O QUE O SISTEMA ENTREGA ===== -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">No fim, você sai com</div>
+    <h2>Um sistema completo para vender <span class="o">e entregar</span></h2>
+    <p class="lead">Tudo conecta numa única operação — do primeiro contato até a recorrência.</p>
+    <ul class="sys-list">
+      <li><span class="n">1</span><span>Encontrar um mercado que já está procurando por essa solução</span></li>
+      <li><span class="n">2</span><span>Escolher o Serviço 80/20 certo — aquele que vende de forma natural</span></li>
+      <li><span class="n">3</span><span>Construir um serviço que a empresa tem real necessidade de contratar</span></li>
+      <li><span class="n">4</span><span>Saber exatamente o que fazer em cada dia</span></li>
+      <li><span class="n">5</span><span>Usar IA para executar mais rápido</span></li>
+      <li><span class="n">6</span><span>O que fazer exatamente pra fechar 3 a 5 clientes por semana</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== PREÇO ===== -->
+<section class="price-sec" id="preco">
+  <div class="wrap">
+    <div class="eyebrow">A oferta</div>
+    <h2 style="margin-bottom:14px">Isso é uma aceleração completa.</h2>
+    <p class="lead" style="margin:0 auto 40px">Eu vendo serviços de R$4.000 a R$5.000 (já vendi de R$15.000 e R$28.000). Essa entrega é tudo que você precisa pra começar a ter lucro nesse mercado.</p>
+    <div class="price-box">
+      <div class="price-strike">De R$ 997</div>
+      <div class="price-main">R$ 494</div>
+      <div class="price-sub">ou 12x de R$ 49</div>
+      <div class="price-inc">5 entregáveis + Bônus: Verificação Pessoal da Oferta</div>
+      <a href="https://pay.kiwify.com.br/4pxBCuX" class="cta wa">Garantir minha vaga agora →</a>
+      <span class="cta-note">Acesso imediato · Pagamento seguro · Compra garantida</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL ===== -->
+<section class="final">
+  <div class="wrap">
+    <h2>A maioria trava na pergunta<br>"<span class="o">qual serviço eu deveria criar?</span>"</h2>
+    <p class="lead" style="margin:0 auto 34px">É exatamente aí que esse programa te tira do lugar. Você já entendeu o modelo — agora é construir.</p>
+    <a href="https://pay.kiwify.com.br/4pxBCuX" class="cta wa">Quero começar agora →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Serviço 80/20 · Operação Padronizada</div>
+</footer>
+
+</body>
+</html>
